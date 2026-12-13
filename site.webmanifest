@@ -1,0 +1,20 @@
+{
+  "name": "OpenMICR \u2014 React Native MICR Scanner",
+  "short_name": "OpenMICR",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#101011",
+  "background_color": "#101011",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

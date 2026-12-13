@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React Native MICR Check Scanner for iOS &amp; Android | OpenMICR</title>
+<meta name="description" content="OpenMICR is an open-source React Native check scanner. Read MICR lines offline, extract routing and account numbers as JSON, and explore sample cheque scans.">
+<link rel="canonical" href="https://openmicr.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#101011">
+<meta name="application-name" content="OpenMICR">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/icon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenMICR">
+<meta property="og:url" content="https://openmicr.vercel.app/">
+<meta property="og:title" content="React Native MICR Check Scanner for iOS &amp; Android | OpenMICR">
+<meta property="og:description" content="OpenMICR is an open-source React Native check scanner. Read MICR lines offline, extract routing and account numbers as JSON, and explore sample cheque scans.">
+<meta property="og:image" content="https://openmicr.vercel.app/openmicr-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenMICR offline React Native cheque scanning for iOS and Android">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="React Native MICR Check Scanner for iOS &amp; Android | OpenMICR">
+<meta name="twitter:description" content="OpenMICR is an open-source React Native check scanner. Read MICR lines offline, extract routing and account numbers as JSON, and explore sample cheque scans.">
+<meta name="twitter:image" content="https://openmicr.vercel.app/openmicr-social.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://openmicr.vercel.app/#website",
+      "url": "https://openmicr.vercel.app/",
+      "name": "OpenMICR",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://openmicr.vercel.app/#library",
+      "name": "OpenMICR",
+      "alternateName": "react-native-check-scan-micr",
+      "url": "https://openmicr.vercel.app/",
+      "description": "OpenMICR is an open-source React Native check scanner. Read MICR lines offline, extract routing and account numbers as JSON, and explore sample cheque scans.",
+      "codeRepository": "https://github.com/Roshankrsoni/react-native-check-scan-micr",
+      "license": "https://github.com/Roshankrsoni/react-native-check-scan-micr/blob/main/LICENSE",
+      "programmingLanguage": [
+        "JavaScript",
+        "C++",
+        "Java",
+        "Objective-C++"
+      ],
+      "runtimePlatform": "React Native",
+      "sameAs": [
+        "https://www.npmjs.com/package/react-native-check-scan-micr"
+      ],
+      "image": "https://openmicr.vercel.app/openmicr-social.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://openmicr.vercel.app/#faq",
+      "isPartOf": {
+        "@id": "https://openmicr.vercel.app/#website"
+      },
+      "about": {
+        "@id": "https://openmicr.vercel.app/#library"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I scan a bank check in React Native?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install react-native-check-scan-micr and rebuild your native app. Take a photo or select one from the gallery, then pass its local URI to scanMICR(). The result includes the raw MICR line, digit groups, a review status and any fields the parser recognises."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is OpenMICR an open-source alternative to the Scanbot Check Scanner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for React Native apps that need to read the MICR line from a local image. OpenMICR is MIT licensed and requires no licence key. Your app provides the camera, image picker and review screen. If you are migrating from Scanbot, map the JSON fields to your app and test your own cheque layouts before switching."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I read a cheque offline without uploading it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Android and iOS modules process the photo on the device. OpenMICR needs no cloud OCR service, API key or network connection. This website replays sample scans and does not accept personal cheque uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which cheque formats does OpenMICR support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Automatic detection covers common US, Canadian and Indian E-13B layouts. The experimental French CMC-7 reader looks for three groups of 7, 12 and 12 digits. Select Australia, Israel, Kuwait or the UAE explicitly. These four profiles and France return partial results for review."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a MICR reader extract from a cheque?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MICR stands for magnetic ink character recognition. OpenMICR reads the printed line optically from a photo. It can return US routing, account and check numbers, Canadian branch and institution numbers, or the nine-digit Indian MICR code. It does not read handwritten amounts or verify magnetic ink."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I handle uncertain digits or a failed routing checksum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Show the source image next to the result. Keep identifiers as strings so leading zeroes survive. A question mark marks an uncertain character. Ask the user to review partial results or retake unreadable photos. A valid US routing checksum does not verify the account or authenticate a cheque."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="logo.svg" alt="">OpenMICR</a>
+<nav id="links"><a href="#demo">Demo</a><a href="#formats">Formats</a><a href="#start">Quick start</a><a href="https://github.com/Roshankrsoni/react-native-check-scan-micr#readme">Docs <i data-i="external"></i></a></nav>
+<button id="audio-toggle" aria-label="Sound effects" title="Sound effects" aria-pressed="false"><i data-i="speaker"></i><span>Sound off</span></button>
+<a class="github btn" href="https://github.com/Roshankrsoni/react-native-check-scan-micr"><i data-i="github"></i> GitHub</a>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><i data-i="menu"></i></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap split">
+<div class="intro">
+<a class="tag" href="https://github.com/Roshankrsoni/react-native-check-scan-micr/releases/tag/v0.5.3"><b></b> Open source <span>/</span> v0.5.3 <i data-i="external"></i></a>
+<h1><span>Scan cheques.</span><span>Stay <em>offline.</em></span></h1>
+<p>OpenMICR is an open-source React Native check scanner. Read MICR lines offline on iOS and Android and get structured JSON.</p>
+<div class="buttons"><a class="btn blue" href="#demo" id="try"><i data-i="play"></i>Try the demo</a><a class="btn" href="#start">Get started <i data-i="arrow"></i></a></div>
+</div>
+<div class="scene">
+<div class="orbit"></div>
+<div class="stage">
+<div class="paper" role="img" aria-label="Sample Northstar Bank cheque with a highlighted MICR line">
+<svg viewBox="0 0 600 282" aria-hidden="true">
+<defs>
+<pattern id="lines" width="65" height="5" patternUnits="userSpaceOnUse"><path d="M0 2.5Q16 -2 32 2.5T65 2.5" stroke="#ac7b46" fill="none" stroke-width=".45"/></pattern>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".74" stop-color="white"/></linearGradient>
+<mask id="land"><rect width="600" height="214" fill="url(#fade)"/></mask>
+</defs>
+<rect width="600" height="282" fill="#fbf4e5"/>
+<rect width="600" height="216" fill="url(#lines)" opacity=".56"/>
+<g mask="url(#land)"><circle fill="#ff6029" cx="440" cy="83" r="53"/><g id="mountains"></g></g>
+<path d="M0 217h600" stroke="#a89277"/>
+<g fill="#232423" font-family="Arial">
+<path d="M43 18 47 34 63 38 47 42 43 58 39 42 23 38 39 34Z" fill="#e94a10"/>
+<text x="70" y="46" font-family="Georgia,serif" font-size="25" font-weight="bold" letter-spacing="-1">Northstar Bank</text>
+<text x="565" y="41" font-size="17" text-anchor="end" font-family="monospace">1088</text>
+<g font-size="9" letter-spacing=".7"><text x="30" y="72">SAMPLE CHEQUE  /  VOID</text><text x="30" y="105">PAY TO THE</text><text x="30" y="117">ORDER OF</text><text x="30" y="194">MEMO</text></g>
+<path d="M96 118H341M30 155H340M70 195H225" stroke="#655f51" stroke-width=".85"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="18"><text x="110" y="112">Alex Morgan</text><text x="33" y="150">One thousand two hundred fifty dollars</text></g>
+<rect x="442" y="100" width="129" height="36" fill="#fff9ed" stroke="#222"/>
+<text x="460" y="124" font-size="19" font-family="monospace">$1,250.00</text>
+<path d="M237 193Q314 132 279 176T264 189Q290 165 290 183T307 178Q302 199 323 179T335 187Q345 186 375 155C403 129 331 215 355 196S380 166 373 182S396 171 395 183S412 180 432 178M281 200L417 187" stroke="#29292d" stroke-width="2" stroke-linecap="round" fill="none"/>
+</g></svg>
+<div class="digits"></div>
+<div class="beam"></div>
+<input id="scrub" type="range" min="0" max="100" value="45" aria-label="Drag to inspect MICR fields">
+</div>
+<div class="pin"><span></span><strong></strong></div>
+</div>
+<div class="transport"><button id="motion" aria-label="Pause motion"></button><span>Drag to scan</span><div class="rail"></div><output id="percent"></output></div>
+</div>
+</div></section>
+<div class="wrap facts">
+<div><i data-i="chip"></i>On-device processing</div><div><i data-i="phone"></i>iOS &amp; Android</div><div><i data-i="globe"></i>8 country profiles</div><div><i data-i="code"></i>MIT licensed</div>
+</div>
+<section id="demo" class="wrap block">
+<div class="heading"><div><small>01 / Interactive demo</small><h2>From cheque to JSON.</h2></div><p>Replay a sample scan, then select a field to find it in the JSON returned by the native engine.</p></div>
+<div class="console">
+<div class="viewer">
+<div id="tabs" role="group" aria-label="Sample country"><button aria-pressed="true">USA</button><button aria-pressed="false">Canada</button><button aria-pressed="false">India</button></div>
+<div class="image"><img id="sample" src="US.png" alt="Fictional US cheque"><div class="laser"></div></div>
+<div id="fields" aria-label="Highlight a JSON field"></div><div class="bar"><span id="status" role="status"></span><button id="sound" aria-pressed="false" aria-label="Demo sound effects"><i data-i="speaker"></i><span>Sound off</span></button><button id="replay"><i data-i="replay"></i>Replay</button></div>
+</div>
+<div class="terminal editor"><div class="bar"><span class="file"><b>{ }</b>result.json</span><button data-copy="output"><i data-i="copy"></i>Copy JSON</button></div><pre id="output" aria-label="Formatted JSON output"></pre></div>
+</div>
+</section>
+<section id="formats" class="wrap block">
+<div class="heading"><div><small>02 / Coverage</small><h2>Eight MICR cheque formats.</h2></div><p>Explore US, Canadian and Indian cheques, plus experimental profiles for France, Australia, Israel, Kuwait and the UAE.</p></div>
+<div class="grid"><div id="countries" role="group" aria-label="Country profiles"></div><div id="profile" aria-live="polite"></div></div>
+</section>
+<section id="start"><div class="wrap block">
+<small>03 / Quick start</small><h2>Add OpenMICR to React Native.</h2>
+<p>React Native 0.76+ · Android 9+ · iOS 15.1+</p>
+<div class="terminal"><div class="bar"><span>Terminal</span><button data-copy="install"><i data-i="copy"></i>Copy</button></div><pre id="install"><span class="npm">npm</span> <span class="verb">install</span> <span class="package">react-native-check-scan-micr</span></pre></div>
+<p>Install pods for iOS, then rebuild your native app. Pass a local image URI from your camera or picker.</p>
+<pre class="usage"><code><span>import</span> { scanMICR } <span>from</span> <b>'react-native-check-scan-micr'</b>;
+
+<span>const</span> result = <span>await</span> scanMICR(uri);
+<span>if</span> (result.status === <b>'unreadable'</b>) {
+  showRetakePrompt();
+} <span>else</span> {
+  showReviewScreen(result);
+}</code></pre>
+<div class="buttons"><a class="btn blue" href="https://github.com/Roshankrsoni/react-native-check-scan-micr#quick-start">Read the docs <i data-i="arrow"></i></a><a class="btn" href="https://github.com/Roshankrsoni/react-native-check-scan-micr/releases"><i data-i="download"></i>Android releases</a></div>
+</div></section>
+<section class="wrap block answers" id="faq"><div><small>04 / FAQ</small><h2>MICR scanning<br>in React Native.</h2><a href="https://github.com/Roshankrsoni/react-native-check-scan-micr#api">Explore the API <i data-i="arrow"></i></a></div><div><details><summary>How do I scan a bank check in React Native?</summary><p>Install react-native-check-scan-micr and rebuild your native app. Take a photo or select one from the gallery, then pass its local URI to scanMICR(). The result includes the raw MICR line, digit groups, a review status and any fields the parser recognises.</p></details>
+<details open><summary>Is OpenMICR an open-source alternative to the Scanbot Check Scanner?</summary><p>Yes, for React Native apps that need to read the MICR line from a local image. OpenMICR is MIT licensed and requires no licence key. Your app provides the camera, image picker and review screen. If you are migrating from Scanbot, map the JSON fields to your app and test your own cheque layouts before switching.</p></details>
+<details><summary>Can I read a cheque offline without uploading it?</summary><p>Yes. The Android and iOS modules process the photo on the device. OpenMICR needs no cloud OCR service, API key or network connection. This website replays sample scans and does not accept personal cheque uploads.</p></details>
+<details><summary>Which cheque formats does OpenMICR support?</summary><p>Automatic detection covers common US, Canadian and Indian E-13B layouts. The experimental French CMC-7 reader looks for three groups of 7, 12 and 12 digits. Select Australia, Israel, Kuwait or the UAE explicitly. These four profiles and France return partial results for review.</p></details>
+<details><summary>What does a MICR reader extract from a cheque?</summary><p>MICR stands for magnetic ink character recognition. OpenMICR reads the printed line optically from a photo. It can return US routing, account and check numbers, Canadian branch and institution numbers, or the nine-digit Indian MICR code. It does not read handwritten amounts or verify magnetic ink.</p></details>
+<details><summary>How do I handle uncertain digits or a failed routing checksum?</summary><p>Show the source image next to the result. Keep identifiers as strings so leading zeroes survive. A question mark marks an uncertain character. Ask the user to review partial results or retake unreadable photos. A valid US routing checksum does not verify the account or authenticate a cheque.</p></details>
+</div></section>
+</main>
+<footer class="wrap bar"><a class="brand" href="#top"><img src="logo.svg" alt="">OpenMICR</a><a href="https://www.npmjs.com/package/react-native-check-scan-micr">npm</a><a href="https://github.com/Roshankrsoni/react-native-check-scan-micr/issues">Issues</a><a href="#faq">FAQ</a><a href="font/LICENCE.md">Font licence</a></footer>
+</body></html>
