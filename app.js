@@ -34,15 +34,19 @@ for(let j=0;j<4;j++){
 }
 $('#mountains').innerHTML=art;
 const root=document.documentElement;
-// Theme selection lasts for this page only. Every fresh load starts dark.
+// A manual choice lasts until the next system appearance change or reload.
+const systemTheme=window.matchMedia('(prefers-color-scheme: light)');
 const themeButton=$('#theme-toggle');
-themeButton.onclick=()=>{
- const light=root.classList.toggle('light');
+function applyTheme(light){
+ root.classList.toggle('light',light);
  const label=light?'Switch to dark mode':'Switch to light mode';
  themeButton.title=label;
  themeButton.setAttribute('aria-label',label);
  $('meta[name="theme-color"]').content=light?'#fffdf9':'#101011';
-};
+}
+applyTheme(systemTheme.matches);
+systemTheme.addEventListener('change',event=>applyTheme(event.matches));
+themeButton.onclick=()=>applyTheme(!root.classList.contains('light'));
 const scrub=$('#scrub'), stage=$('.stage'), scene=$('.scene');
 const heroFields=[['Routing number',samples[0].routingNumber],['Account number',samples[0].accountNumber],['Cheque number',samples[0].chequeNumber]];
 for(const [i,group] of samples[0].raw.split(' ').entries()){

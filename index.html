@@ -120,6 +120,13 @@
     }
   ]
 }</script>
+<script>
+  // Match the system before the first paint.
+  if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.classList.add('light');
+    document.querySelector('meta[name="theme-color"]').content = '#fffdf9';
+  }
+</script>
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
 <script>
