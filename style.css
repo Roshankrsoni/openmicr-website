@@ -313,3 +313,49 @@ header nav{margin-left:auto}
 .answers details[open] summary:after{transform:rotate(45deg)}
 .answers p{font-size:16px;color:#bababb;padding:0 28px 22px 0;animation:enter .28s both}
 @media(max-width:800px){.answers{display:block}.answers>div+div{margin-top:32px}.usage{font-size:12px}.answers summary{font-size:16px}}
+
+/* The code examples and JSON editor keep their dark syntax palette. */
+:root{color-scheme:dark}
+#theme-toggle{
+ width:42px;height:42px;flex:none;justify-content:center;
+ border:1px solid var(--line);border-radius:50%;color:var(--ink)
+}
+#theme-toggle:hover{border-color:var(--blue);color:var(--blue)}
+#theme-toggle svg{width:20px;height:20px}
+#theme-toggle :is(.sun,.moon){transform-origin:center;transition:opacity .22s,transform .35s}
+:root:not(.light) .moon,.light .sun{opacity:0;transform:rotate(-70deg) scale(.45)}
+:root.light{
+ color-scheme:light;--bg:#fffdf9;--ink:#201e1c;--muted:#625d57;
+ --line:#dfdad2;--blue:#bd400d;--panel:#f6f3ee;--shadow:0 15px 38px #63331122
+}
+.light :is(nav,.facts,.transport,.intro p,.answers p,#audio-toggle,#motion,#sound,#status,#fields span){color:var(--muted)}
+.light :is(.tag,small,.answers a,.answers summary:after,#profile code,#profile pre){color:var(--blue)}
+.light .hero{background:radial-gradient(ellipse 52% 74% at 78% 50%,#ffdec6,transparent),var(--bg)}
+.light .scene:before{background-image:radial-gradient(#a7653d55 .85px,transparent 1px)}
+.light .orbit,.light .orbit:before,.light .orbit:after{border-color:#dc78342b}
+.light .paper{box-shadow:0 22px 45px #924c202b,0 2px 4px #64341f30,0 0 0 1px #e3cbb3}
+.light .pin{background:#fffefc;color:var(--blue);border-color:#eeb99d;box-shadow:var(--shadow)}
+.light .pin strong{color:var(--ink)}
+.light .rail{background:linear-gradient(to right,var(--blue) var(--x),#cec5bd var(--x))}
+.light .btn:not(.blue):not(:hover),.light #tabs,.light #fields button,.light #motion{background:white;color:var(--ink);border-color:var(--line)}
+.light .blue,.light .btn:hover,.light #start .blue,.light #tabs [aria-pressed=true]{background:var(--blue);color:white}
+.light .blue:hover{background:#993207}
+.light :is(#start,#profile,.console){background:var(--panel);border-color:var(--line)}
+.light .viewer{background:radial-gradient(#9b79502b .75px,transparent .9px) 0 0/16px 16px}
+.light .image{box-shadow:var(--shadow)}
+.light #countries [aria-pressed=true],.light #fields button:is(:hover,[aria-pressed=true]),.light #motion:hover{background:#ffeadb;color:var(--blue);border-color:var(--blue)}
+.light .answers details{border-color:var(--line)}
+.light #start .terminal{color:#eee}
+@media(max-width:800px){
+ .light .hero{background:radial-gradient(ellipse 82% 39% at 50% 75%,#ffe0c8,transparent),var(--bg)}
+}
+@media(max-width:480px){
+ header .wrap{width:94%}
+ header .brand{gap:5px;font-size:18px}
+ header .brand img{width:25px}
+ header #theme-toggle,header #audio-toggle{width:38px;height:38px}
+}
+@media(max-width:350px){
+ header .bar{gap:2px}
+ header .brand{font-size:16px}
+}
