@@ -359,3 +359,11 @@ header nav{margin-left:auto}
  header .bar{gap:2px}
  header .brand{font-size:16px}
 }
+
+/* Keep release and community links together above the headline. */
+.release-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+.release-links .tag{margin:0}
+.hunt{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid #ff79584d;border-radius:24px;background:#ff68400d;font-size:13px;font-weight:600;white-space:nowrap}
+.hunt i,.hunt i svg{width:14px;height:14px}
+.hunt:hover,.hunt:focus-visible{color:inherit;background:#ff68401c;border-color:#ed6245}
+@media(max-width:800px){.release-links{justify-content:center}}
